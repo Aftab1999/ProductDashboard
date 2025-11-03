@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { isAuthenticated } from '../../lib/auth';
 import { products } from '../../lib/data';
+import Image from 'next/image';
 
 export default function ProductDetails() {
   const router = useRouter();
@@ -41,8 +42,18 @@ export default function ProductDetails() {
       <div className="bg-white rounded-lg shadow-lg overflow-hidden">
         <div className="md:flex">
           {/* Product Image */}
-          <div className="md:w-1/2 bg-gray-200 h-64 md:h-auto flex items-center justify-center">
+          {/* <div className="md:w-1/2 bg-gray-200 h-64 md:h-auto flex items-center justify-center">
             <span className="text-gray-500">Product Image: {product.name}</span>
+          </div> */}
+
+           <div className="md:w-1/2 bg-gray-200 h-64 md:h-auto relative">
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
           </div>
           
           {/* Product Details */}
